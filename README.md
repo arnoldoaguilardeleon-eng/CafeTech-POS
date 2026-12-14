@@ -33,6 +33,7 @@ Funciona en **Android, iPhone y también en el navegador**, con el mismo código
 | 📦 **Inventario** | Control de lo que hay en existencia, con avisos para no quedarse sin producto. |
 | 👥 **Usuarios** | El administrador crea cuentas para su equipo y puede desactivar el acceso de quien ya no trabaja ahí. |
 | 🔒 **Cierre de caja** | Al terminar el día se cierra la caja y se bloquea el cobro. |
+| 📶 **Si se va el internet** | Las ventas se guardan en el teléfono y se envían solas cuando regresa la conexión. |
 | 🌙 **Modo oscuro** | Pantalla cómoda para trabajar con poca luz, con un solo toque. |
 | ♿ **Accesibilidad** | Opciones para que la app sea cómoda de leer y usar para más personas. |
 
@@ -47,7 +48,7 @@ Cada herramienta que se usó tiene un trabajo concreto. Así se reparten las tar
 | **TypeScript** | JavaScript con "corrector ortográfico": avisa de errores antes de ejecutar. | Evitar fallos tontos y hacer que el código sea más claro de entender. |
 | **Supabase** | Una base de datos en internet (como una hoja de cálculo muy poderosa en la nube). | Guardar usuarios, productos, inventario y ventas para que no se pierdan al cerrar la app. |
 | **React Navigation** | El sistema que mueve al usuario de una pantalla a otra. | Las pestañas de abajo y el paso entre pedido, pago y ticket. |
-| **AsyncStorage** | Una pequeña memoria dentro del propio teléfono. | Recordar preferencias como el modo oscuro. |
+| **AsyncStorage** | Una pequeña memoria dentro del propio teléfono. | Recordar preferencias como el modo oscuro y guardar ventas pendientes cuando no hay internet. |
 | **React Native SVG** | Herramienta para dibujar gráficos que se ven nítidos en cualquier pantalla. | Iconos y elementos visuales sin que se vean borrosos. |
 | **Fuentes Lora e Inter** | Dos tipos de letra. | Lora (con adornos, elegante) para títulos y la marca; Inter (limpia) para leer fácil el resto. |
 
@@ -67,7 +68,9 @@ cd CafeTech-POS
 npm install
 ```
 
-**2. Conecta tu base de datos.** Crea un archivo llamado `.env` en la carpeta del proyecto con los datos de tu proyecto de Supabase:
+**2. Prepara la base de datos.** En Supabase crea un proyecto nuevo, abre *SQL Editor*, pega el contenido de [`database/schema.sql`](database/schema.sql) y presiona *Run*. Eso crea las tablas y un usuario de ejemplo (`admin@cafetech.com`, PIN `1234`) para que puedas entrar de inmediato.
+
+**3. Conecta la app con tu base de datos.** Crea un archivo llamado `.env` en la carpeta del proyecto con los datos de tu proyecto de Supabase (los encuentras en *Project Settings → API*):
 
 ```
 EXPO_PUBLIC_SUPABASE_URL=la_url_de_tu_proyecto
@@ -76,7 +79,7 @@ EXPO_PUBLIC_SUPABASE_ANON_KEY=tu_clave_publica_anon
 
 > Por seguridad, estos datos no se suben a GitHub: cada persona usa los suyos.
 
-**3. Inicia la app**
+**4. Inicia la app**
 
 ```bash
 npm start
@@ -89,15 +92,25 @@ Luego elige cómo verla:
 ## 🗂️ Cómo está organizado el proyecto
 
 ```
-src/
-├── screens/      Cada pantalla de la app (login, pedido, pago, ticket, panel...)
-├── components/   Piezas reutilizables: botones, logo, iconos
-├── navigation/   Cómo se pasa de una pantalla a otra
-├── context/      La información compartida (pedido actual, inventario, usuarios)
-├── theme/        Colores, tipografía, modo oscuro y accesibilidad
-├── data/         Tipos y datos base
-└── lib/          Conexión con la base de datos
+├── database/     El archivo SQL que crea las tablas en Supabase
+└── src/
+    ├── screens/      Cada pantalla de la app (login, pedido, pago, ticket, panel...)
+    ├── components/   Piezas reutilizables: botones, logo, iconos
+    ├── navigation/   Cómo se pasa de una pantalla a otra
+    ├── context/      La información compartida (pedido actual, inventario, usuarios)
+    ├── theme/        Colores, tipografía, modo oscuro y accesibilidad
+    ├── data/         Tipos y datos base
+    └── lib/          Conexión con la base de datos
 ```
+
+## 🔭 Mejoras futuras
+
+Este proyecto nació como trabajo escolar y está pensado para aprender. Si se llevara a un negocio real, estos serían los siguientes pasos:
+
+- **Seguridad del acceso:** hoy la app valida el PIN por su cuenta y los PIN se guardan como texto simple. Lo ideal sería usar Supabase Auth, guardar las credenciales cifradas y restringir los permisos de la base de datos según el rol de cada persona.
+- **Pagos con tarjeta reales:** actualmente se registra el método de pago, pero no se conecta con una terminal bancaria.
+- **Pruebas automáticas** para las partes más importantes, como el cálculo de totales y cambio.
+- **Reportes descargables** de ventas por día o por mes.
 
 ## 👨‍💻 Autor
 
