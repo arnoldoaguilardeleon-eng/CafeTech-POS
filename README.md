@@ -103,7 +103,6 @@ src/
 
 **Arnoldo Aguilar de León**: estudiante de Ingeniería en Sistemas Computacionales en el Instituto Tecnológico de Nuevo León.
 
-[![GitHub](https://img.shields.io/badge/GitHub-arnoldoaguilardeleon--eng-181717?style=flat-square&logo=github)](https://github.com/arnoldoaguilardeleon-eng)
 
 ---
 
